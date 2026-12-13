@@ -100,13 +100,19 @@ export class Canvas {
   /** A checkerboard fill, for 16-bit style gradients. */
   dither(x: number, y: number, w: number, h: number, colour: Colour, phase = 0): this {
     for (let j = 0; j < h; j++) {
-      for (let i = 0; i < w; i++) if ((x + i + y + j + phase) % 2 === 0) this.px(x + i, y + j, colour);
+      for (let i = 0; i < w; i++)
+        if ((x + i + y + j + phase) % 2 === 0) this.px(x + i, y + j, colour);
     }
     return this;
   }
 
   /** Draws rows of characters, one pixel each, looked up in `key`. `.` is transparent. */
-  ascii(x: number, y: number, rows: readonly string[], key: Readonly<Record<string, Colour>>): this {
+  ascii(
+    x: number,
+    y: number,
+    rows: readonly string[],
+    key: Readonly<Record<string, Colour>>,
+  ): this {
     for (const [j, row] of rows.entries()) {
       for (const [i, char] of [...row].entries()) {
         if (char === '.') continue;
