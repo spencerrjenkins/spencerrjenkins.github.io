@@ -1,0 +1,45 @@
+{
+  "name": "spencerrjenkins.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spencer Jenkins's personal site: a 16-bit house you can walk around, where every station opens a page.",
+  "homepage": "https://spencerrjenkins.github.io/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/spencerrjenkins/spencerrjenkins.github.io.git"
+  },
+  "author": "Spencer Jenkins (https://github.com/spencerrjenkins)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "art": "node tools/art/build.ts",
+    "art:check": "node tools/art/build.ts --check",
+    "photos": "node tools/photos.ts",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm run art:check && npm test"
+  },
+  "dependencies": {
+    "kaplay": "^3001.0.19"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/pixelify-sans": "^5.3.1",
+    "@fontsource/pixelify-sans": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
