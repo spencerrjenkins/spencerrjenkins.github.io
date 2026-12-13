@@ -43,7 +43,7 @@ export const FURNITURE: readonly Placement[] = [
   { sprite: 'computer-desk', at: [3, 3], size: [3, 2] },
   { sprite: 'office-chair', at: [4, 5], size: [1, 1], solid: false, sortBias: 1, noShadow: true },
   { sprite: 'bookcase', at: [9, 3], size: [2, 1] },
-  { sprite: 'plant-tall', at: [7, 3], size: [1, 1] },
+  { sprite: 'plant-small', at: [6, 3], size: [1, 1] },
   { sprite: 'bed', at: [1, 6], size: [2, 3] },
 
   // Music room
@@ -60,8 +60,8 @@ export const FURNITURE: readonly Placement[] = [
   { sprite: 'speaker', at: [17, 4], size: [1, 1], nudge: [0, -10] },
 
   // Kitchen, where the chemistry happens
-  wall('window', 24, 1, 2),
-  wall('periodic-table', 27, 1, 3),
+  { ...wall('periodic-table', 24, 1, 3), nudge: [-6, -5] },
+  wall('window', 28, 1, 2),
   { sprite: 'fridge', at: [22, 3], size: [1, 1] },
   { sprite: 'stove', at: [23, 3], size: [1, 1], anim: 'simmer' },
   { sprite: 'kitchen-counter', at: [24, 3], size: [2, 1] },
@@ -74,7 +74,7 @@ export const FURNITURE: readonly Placement[] = [
   // Living room
   rug('rug-living', 10, 14, 5, 4),
   { sprite: 'fireplace', at: [1, 13], size: [3, 1], anim: 'burn' },
-  { sprite: 'armchair', at: [4, 14], size: [2, 1], noShadow: false },
+  { sprite: 'armchair', at: [4, 14], size: [2, 1] },
   { sprite: 'bookcase', at: [5, 13], size: [2, 1], nudge: [0, -2] },
   wall('diplomas', 4, 11, 1),
   { sprite: 'television', at: [11, 13], size: [3, 1], anim: 'play' },
@@ -115,3 +115,16 @@ export function footprint(item: Placement) {
     height: item.size[1] * TILE,
   };
 }
+
+/** Where lamplight falls after dark, in house tiles, with a radius in pixels. */
+export const LIGHTS: readonly { at: readonly [number, number]; radius: number }[] = [
+  { at: [2.5, 13.6], radius: 88 },
+  { at: [19.5, 12.5], radius: 76 },
+  { at: [12.5, 13], radius: 62 },
+  { at: [4.5, 3.5], radius: 66 },
+  { at: [16.5, 3.5], radius: 70 },
+  { at: [27.5, 3.5], radius: 78 },
+  { at: [25.5, 15.5], radius: 80 },
+  { at: [22.5, 23], radius: 72 },
+  { at: [16, 22], radius: 48 },
+];
