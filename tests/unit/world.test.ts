@@ -65,7 +65,6 @@ describe('the house', () => {
       const placed = FURNITURE.filter(({ sprite }) => sprite === name);
       expect(placed, name).not.toHaveLength(0);
       for (const { at, size } of placed) {
-        if (name === 'whiteboard') continue;
         const edge = [];
         for (let c = -1; c <= size[0]; c++) {
           for (let r = -1; r <= size[1]; r++) edge.push(houseTile(at[0] + c, at[1] + r));
