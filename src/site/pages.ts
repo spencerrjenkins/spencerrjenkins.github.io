@@ -1,12 +1,6 @@
+import atlas from '../assets/atlas.json' with { type: 'json' };
 import { TRACKS } from '../content/music.ts';
-import {
-  CONTACT,
-  EDUCATION,
-  EXPERIENCE,
-  LANGUAGES,
-  PERSON,
-  TOOLBOX,
-} from '../content/person.ts';
+import { CONTACT, EDUCATION, EXPERIENCE, LANGUAGES, PERSON, TOOLBOX } from '../content/person.ts';
 import { CODE, RESEARCH, TRANSIT } from '../content/projects.ts';
 import { STATIONS, type StationId } from '../content/stations.ts';
 import type { Link, Project, Role, Track } from '../content/types.ts';
@@ -98,12 +92,23 @@ const music = () => html`
     <div id="radio" class="radio"></div>
   </div>
   <h3>From the record shop</h3>
-  <p>In 2023 I worked at Rasputin Music in Berkeley, cataloguing its stock. The crates by the piano are a small tribute.</p>`;
+  <p>In 2023 I worked at Rasputin Music in Berkeley, cataloging its stock. The crates by the piano are a small tribute.</p>`;
 
-const portrait = (coat: string, pose: string, caption: string) => html`<figure class="portrait">
-  <span class="portrait-cat ${coat} ${pose}" role="img" aria-label="${caption}"></span>
-  <figcaption>${caption}</figcaption>
-</figure>`;
+const POSES = { walk: 0, sit: 2, sleep: 5 } as const;
+
+/** A cat cut straight out of the game's sprite atlas. */
+function portrait(
+  coat: 'cat-orange' | 'cat-grey',
+  pose: keyof typeof POSES,
+  caption: string,
+): Html {
+  const { x, y, width, sliceX } = atlas[coat];
+  const left = x + (width / sliceX) * POSES[pose];
+  return html`<figure class="portrait">
+    <span class="portrait-cat" role="img" aria-label="${caption}" style="--x: ${left}; --y: ${y}"></span>
+    <figcaption>${caption}</figcaption>
+  </figure>`;
+}
 
 const cats = ({ catPhotos }: SiteData) =>
   catPhotos.length > 0
@@ -118,12 +123,12 @@ const cats = ({ catPhotos }: SiteData) =>
       </div>`
     : html`<p class="lead">The two cats who run this house. They’ve agreed to sit for portraits.</p>
       <div class="portraits">
-        ${portrait('orange', 'sit', 'Waiting for dinner')}
-        ${portrait('grey', 'sleep', 'Mid-morning nap')}
-        ${portrait('orange', 'walk', 'Off to knock something over')}
-        ${portrait('grey', 'sit', 'Not impressed')}
-        ${portrait('orange', 'sleep', 'Mid-afternoon nap')}
-        ${portrait('grey', 'walk', 'Heard the fridge')}
+        ${portrait('cat-orange', 'sit', 'Waiting for dinner')}
+        ${portrait('cat-grey', 'sleep', 'Mid-morning nap')}
+        ${portrait('cat-orange', 'walk', 'Off to knock something over')}
+        ${portrait('cat-grey', 'sit', 'Not impressed')}
+        ${portrait('cat-orange', 'sleep', 'Mid-afternoon nap')}
+        ${portrait('cat-grey', 'walk', 'Heard the fridge')}
       </div>`;
 
 const contact = () => html`
@@ -157,4 +162,5 @@ export function renderPages(data: SiteData): string {
 }
 
 export const renderPlainNav = (): string =>
-  html`<ul>${STATIONS.map(({ id, title }) => html`<li><a href="#${id}">${title}</a></li>`)}</ul>`.value;
+  html`<ul>${STATIONS.map(({ id, title }) => html`<li><a href="#${id}">${title}</a></li>`)}</ul>`
+    .value;

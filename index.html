@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" class="plain">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>%NAME%</title>
+    <meta name="description" content="The home of %NAME%: a 16-bit house you can walk around. Sit at the computer for code, the piano for music, and say hello to the cats.">
+    <meta name="author" content="%NAME%">
+    <meta name="theme-color" content="#46354f">
+    <link rel="canonical" href="%URL%">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="%URL%">
+    <meta property="og:title" content="%NAME%’s house">
+    <meta property="og:description" content="%HEADLINE%. Come in and look around.">
+    <meta property="og:image" content="%URL%social.png">
+    <meta property="og:image:alt" content="A cutaway pixel-art house with a study, music room, kitchen lab, living room and model railway.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "%NAME%",
+        "url": "%URL%",
+        "description": "%HEADLINE%",
+        "alumniOf": ["University of Maryland", "University of California, Berkeley"],
+        "sameAs": [
+          "https://github.com/spencerrjenkins",
+          "https://www.linkedin.com/in/spencer-r-jenkins"
+        ]
+      }
+    </script>
+    <script>
+      // Before first paint: show the game if scripts run, and the plain page if not.
+      document.documentElement.classList.replace('plain', 'game');
+    </script>
+  </head>
+  <body>
+    <div class="stage">
+      <div id="game" role="img" aria-label="A pixel-art house. Use the station buttons to visit each room."></div>
+      <p id="label" class="label" aria-hidden="true" hidden></p>
+      <p class="loading">Finding the keys…</p>
+
+      <div id="welcome" class="welcome frame" hidden>
+        <h1>%NAME%</h1>
+        <p class="headline">%HEADLINE%</p>
+        <p>This is my house. Come in and poke around: the things with arrows over them open a page.</p>
+        <p class="controls"><span class="for-mouse">Click where you want to go, or use the arrow keys and <kbd>E</kbd>.</span><span class="for-touch">Tap where you want to go.</span></p>
+        <div class="actions">
+          <button type="button" id="enter" class="primary">Come in</button>
+          <button type="button" id="welcome-plain">Just read it</button>
+        </div>
+      </div>
+
+      <div id="speech" class="speech frame" role="status" hidden>
+        <p id="speech-text"></p>
+        <div class="actions">
+          <a id="speech-link" href="https://github.com/spencerrjenkins" target="_blank" rel="noopener noreferrer" hidden>More</a>
+          <button type="button" id="speech-next">Next</button>
+        </div>
+      </div>
+
+      <div class="hud">
+        <nav id="stations" class="stations" aria-label="Stations"></nav>
+        <div class="tools">
+          <button type="button" id="sound" aria-pressed="false">Sound</button>
+          <button type="button" id="plain-view">Plain page</button>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="panel" class="panel">
+      <div class="panel-window frame">
+        <button type="button" id="panel-close" class="panel-close">Close</button>
+        <div id="panel-body" class="panel-body"></div>
+      </div>
+    </dialog>
+
+    <div class="document">
+      <header>
+        <h1>%NAME%</h1>
+        <p class="headline">%HEADLINE%</p>
+        <nav aria-label="Pages"><!--nav--></nav>
+        <button type="button" id="game-view" class="needs-js">Walk around the house instead</button>
+      </header>
+      <main id="pages"><!--pages--></main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
