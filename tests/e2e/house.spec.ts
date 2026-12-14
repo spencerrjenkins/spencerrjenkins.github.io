@@ -105,6 +105,21 @@ test('forgets where it was walking when switched to the plain page', async ({ pa
   await expect(page.getByRole('heading', { name: 'About me' })).toBeVisible();
 });
 
+for (const [width, height] of [
+  [320, 568],
+  [740, 360],
+] as const) {
+  test(`fits the welcome on a ${width} by ${height} screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await ready(page);
+    await expect(page.getByRole('heading', { name: 'Spencer Jenkins' })).toBeInViewport({
+      ratio: 1,
+    });
+    await expect(page.getByRole('button', { name: 'Come in' })).toBeInViewport({ ratio: 1 });
+  });
+}
+
 test('plays the piano from the keyboard', async ({ page }) => {
   await page.goto('/#music');
   await ready(page);

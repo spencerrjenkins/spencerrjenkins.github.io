@@ -179,11 +179,6 @@ body:has(.panel[open]) :is(.hud, .label) {
     padding: 0 14px;
   }
 
-  .welcome {
-    bottom: calc(150px + env(safe-area-inset-bottom));
-    left: 20px;
-  }
-
   .speech {
     bottom: calc(146px + env(safe-area-inset-bottom));
     grid-template-columns: 1fr;
@@ -191,6 +186,28 @@ body:has(.panel[open]) :is(.hud, .label) {
 
   .speech .actions {
     justify-content: flex-end;
+  }
+}
+
+/* Not enough room for the welcome and the buttons, so take turns. */
+@media (max-width: 999px), (max-height: 600px) {
+  .welcome {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    left: 20px;
+    max-height: calc(100% - 40px);
+    overflow-y: auto;
+  }
+
+  .stage:has(.welcome:not([hidden])) .hud {
+    visibility: hidden;
+  }
+}
+
+@media (max-height: 420px) {
+  .welcome {
+    gap: 8px;
+    width: min(620px, calc(100vw - 40px));
+    padding-block: 16px 20px;
   }
 }
 
