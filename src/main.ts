@@ -114,6 +114,12 @@ async function startGame(): Promise<void> {
     if (on) radio.play(songForNow());
     else radio.stop();
   };
+  // Music started from the record player or the music page counts as sound being on.
+  radio.onChange((playing) => {
+    if (!playing) return;
+    setEffectsEnabled(true);
+    sound.setAttribute('aria-pressed', 'true');
+  });
   sound.addEventListener('click', () => setSound(sound.getAttribute('aria-pressed') !== 'true'));
 
   byId('enter').addEventListener('click', () => {

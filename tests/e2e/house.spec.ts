@@ -106,6 +106,13 @@ test('plays the piano from the keyboard', async ({ page }) => {
   await expect(middleC).not.toHaveClass(/down/);
   await dialog.getByRole('button', { name: 'Play Last Streetcar Home' }).click();
   await expect(dialog.getByRole('button', { name: 'Stop Last Streetcar Home' })).toBeVisible();
+
+  // The main sound button knows about it, and can turn it off.
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  const sound = page.getByRole('button', { name: 'Sound' });
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
 });
 
 test('switches to the plain page and back @phone', async ({ page }) => {
