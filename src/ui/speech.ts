@@ -87,12 +87,14 @@ export class Speech {
     this.text.replaceChildren(shown, rest);
     window.clearInterval(this.timer);
     if (this.instant) return;
-    let count = 0;
+    // Go by the clock, not by ticks, so a busy computer does not slow the reading down.
+    const started = performance.now();
+    let ticks = 0;
     this.timer = window.setInterval(() => {
-      count++;
+      const count = Math.ceil(((performance.now() - started) / 1000) * LETTERS_PER_SECOND);
       shown.textContent = line.slice(0, count);
       rest.textContent = line.slice(count);
-      if (count % 3 === 1) effects.text();
+      if (ticks++ % 3 === 0) effects.text();
       if (count >= line.length) this.finishLine();
     }, 1000 / LETTERS_PER_SECOND);
   }
