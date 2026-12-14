@@ -1,0 +1,115 @@
+.panel {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  overflow: hidden;
+}
+
+.panel::backdrop {
+  background: rgb(26 16 40 / 0.35);
+}
+
+.panel-window {
+  position: absolute;
+  inset: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel[open] .panel-window {
+  animation: open-window 0.28s steps(6);
+}
+
+@keyframes open-window {
+  from {
+    clip-path: inset(48% 48% 48% 48%);
+  }
+
+  to {
+    clip-path: inset(-6px);
+  }
+}
+
+.panel-close {
+  position: absolute;
+  top: 18px;
+  right: 26px;
+  z-index: 1;
+}
+
+.panel-body {
+  flex: 1;
+  margin: var(--pixel);
+  padding: 26px 34px 40px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.panel-body h2 {
+  margin-bottom: 18px;
+  padding-right: 100px;
+  font-size: 52px;
+}
+
+/* Wide screens keep the character in view on the left. */
+@media (min-width: 1000px) {
+  .panel-window {
+    inset: 28px 28px 28px auto;
+    width: calc(56vw - 40px);
+  }
+}
+
+@media (max-width: 600px) {
+  .panel-window {
+    inset: 9px;
+  }
+
+  .panel-body {
+    padding: 18px 18px 32px;
+  }
+
+  .panel-close {
+    top: 14px;
+    right: 14px;
+  }
+
+  .panel-body h2 {
+    font-size: 42px;
+  }
+}
+
+/* The computer in the study has its own idea of what a window looks like. */
+.panel[data-page="code"] .panel-window {
+  --paper: #12233a;
+  --line: #2c4a66;
+  --accent: #9bdcbc;
+  --text-soft: #a9bdd0;
+
+  color: #e8f1ea;
+}
+
+.panel[data-page="code"] :is(button, .links a) {
+  color: #e8f1ea;
+  background: #1f3b58;
+}
+
+.panel[data-page="code"] :is(button, .links a):hover {
+  background: #2b4f74;
+}
+
+.panel[data-page="code"] h2::before {
+  content: "> ";
+  color: #55b3a0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel[open] .panel-window {
+    animation: none;
+  }
+}

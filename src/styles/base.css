@@ -1,0 +1,169 @@
+:root {
+  --ink: #241a2e;
+  --wall: #46354f;
+  --paper: #fff8e3;
+  --paper-shade: #f0e3c4;
+  --line: #dcc8a6;
+  --text-soft: #665264;
+  --accent: #8a2b3c;
+  --accent-bright: #e3a33b;
+  --pixel: 3px;
+  --display: "Jersey 15", ui-monospace, monospace;
+  --body: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+
+  color: var(--ink);
+  background: var(--wall);
+  font: 17px / 1.55 var(--body);
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden must win over any layout. */
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+h2:focus {
+  outline: none;
+}
+
+kbd {
+  padding: 0 0.4em;
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.9em;
+}
+
+button,
+.links a,
+.speech a {
+  display: inline-block;
+  min-height: 40px;
+  padding: 0.35em 0.85em;
+  border: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 22px / 1.35 var(--display);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    inset 0 -3px 0 var(--line),
+    0 0 0 var(--pixel) var(--ink);
+}
+
+button:hover,
+.links a:hover,
+.speech a:hover {
+  background: #fff;
+}
+
+button:active,
+.links a:active {
+  box-shadow:
+    inset 0 3px 0 var(--line),
+    0 0 0 var(--pixel) var(--ink);
+}
+
+button.primary {
+  color: #fff;
+  background: var(--accent);
+  box-shadow:
+    inset 0 -3px 0 #551d35,
+    0 0 0 var(--pixel) var(--ink);
+}
+
+button.primary:hover {
+  background: #a5354a;
+}
+
+/* A window with stepped corners, the way a 16-bit menu would draw one. */
+.frame {
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 var(--pixel) var(--line),
+    0 calc(var(--pixel) * -1) 0 0 var(--ink),
+    0 var(--pixel) 0 0 var(--ink),
+    calc(var(--pixel) * -1) 0 0 0 var(--ink),
+    var(--pixel) 0 0 0 var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* One of the game and the plain page is on show at a time. */
+.plain .stage,
+.game .document,
+.plain .needs-js {
+  display: none;
+}
+
+.ready.plain .needs-js {
+  display: block;
+}

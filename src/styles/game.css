@@ -1,0 +1,218 @@
+.game,
+.game body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.ready #game {
+  opacity: 1;
+}
+
+#game canvas {
+  display: block;
+  outline: none;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+  font: 28px var(--display);
+}
+
+.ready .loading {
+  display: none;
+}
+
+.label {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  padding: 1px 9px 3px;
+  color: var(--paper);
+  background: var(--ink);
+  font: 22px / 1.2 var(--display);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.label.nearby::after {
+  content: "E";
+  margin-left: 8px;
+  padding: 0 5px;
+  color: var(--ink);
+  background: var(--accent-bright);
+}
+
+.welcome {
+  position: absolute;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  left: 34px;
+  display: grid;
+  gap: 14px;
+  width: min(440px, calc(100vw - 40px));
+  padding: 24px 30px 30px;
+}
+
+.welcome h1 {
+  font-size: 56px;
+}
+
+.headline {
+  color: var(--accent);
+  font: 24px / 1.15 var(--display);
+}
+
+.controls {
+  color: var(--text-soft);
+  font-size: 16px;
+}
+
+.for-touch {
+  display: none;
+}
+
+.speech {
+  position: absolute;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  left: 50%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 12px 24px;
+  width: min(720px, calc(100vw - 32px));
+  min-height: 92px;
+  padding: 20px 22px;
+  font-size: 18px;
+  translate: -50% 0;
+}
+
+.speech p {
+  align-self: start;
+}
+
+.unread {
+  opacity: 0;
+}
+
+.hud {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px calc(18px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.hud button {
+  flex: none;
+  pointer-events: auto;
+}
+
+.game:not(.ready) .hud,
+body:has(.panel[open]) :is(.hud, .label) {
+  visibility: hidden;
+}
+
+.stations,
+.tools {
+  display: flex;
+  gap: 9px;
+}
+
+.stations button::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  background: var(--accent-bright);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.stations button.visited::before {
+  background: transparent;
+}
+
+#sound[aria-pressed="true"] {
+  background: var(--accent-bright);
+}
+
+@media (max-width: 999px) {
+  .hud {
+    flex-direction: column-reverse;
+    gap: 12px;
+    padding-inline: 0;
+  }
+
+  .stations {
+    padding: 4px 14px;
+    overflow-x: auto;
+    pointer-events: auto;
+    scrollbar-width: none;
+  }
+
+  .tools {
+    justify-content: flex-end;
+    padding: 0 14px;
+  }
+
+  .welcome {
+    bottom: calc(150px + env(safe-area-inset-bottom));
+    left: 20px;
+  }
+
+  .speech {
+    bottom: calc(146px + env(safe-area-inset-bottom));
+    grid-template-columns: 1fr;
+  }
+
+  .speech .actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome h1 {
+    font-size: 46px;
+  }
+}
+
+@media (hover: none) {
+  .for-touch {
+    display: inline;
+  }
+
+  .for-mouse,
+  .label.nearby {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #game {
+    transition: none;
+  }
+}
