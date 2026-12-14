@@ -94,6 +94,17 @@ test('dismisses a message with the key or click that moves it along', async ({ p
   }
 });
 
+test('forgets where it was walking when switched to the plain page', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  await page.getByRole('button', { name: 'Come in' }).click();
+  await station(page, 'About').click();
+  await page.getByRole('button', { name: 'Plain page' }).click();
+  await page.waitForTimeout(5000);
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'About me' })).toBeVisible();
+});
+
 test('plays the piano from the keyboard', async ({ page }) => {
   await page.goto('/#music');
   await ready(page);

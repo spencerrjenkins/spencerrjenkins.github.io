@@ -147,6 +147,7 @@ async function startGame(): Promise<void> {
   for (const id of ['plain-view', 'welcome-plain']) {
     byId(id).addEventListener('click', () => {
       setSound(false);
+      game.leave();
       speech.hide();
       showPlain();
       window.scrollTo(0, 0);
