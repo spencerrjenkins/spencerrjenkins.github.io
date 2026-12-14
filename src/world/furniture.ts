@@ -2,7 +2,7 @@ import { houseTile, TILE } from './plan.ts';
 
 /**
  * Everything that stands in or hangs on the house, in house tile coordinates.
- * `at` and `size` are the footprint. Sprites are centred on it and share its bottom edge.
+ * `at` and `size` are the footprint. Sprites are centered on it and share its bottom edge.
  */
 export interface Placement {
   readonly sprite: string;

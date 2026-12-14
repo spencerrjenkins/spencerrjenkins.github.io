@@ -1,4 +1,4 @@
-import { type Canvas, type Colour, random, sprite } from '../canvas.ts';
+import { type Canvas, type Color, random, sprite } from '../canvas.ts';
 import {
   BLUE,
   CREAM,
@@ -37,19 +37,11 @@ export function box(
 }
 
 /** Horizontal wood grain flecks. */
-function grain(
-  c: Canvas,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  colour: Colour,
-  seed: number,
-) {
+function grain(c: Canvas, x: number, y: number, w: number, h: number, color: Color, seed: number) {
   const rand = random(seed);
   for (let i = 0; i < (w * h) / 26; i++) {
     const length = 2 + Math.floor(rand() * 4);
-    c.hline(x + Math.floor(rand() * (w - length)), y + Math.floor(rand() * h), length, colour);
+    c.hline(x + Math.floor(rand() * (w - length)), y + Math.floor(rand() * h), length, color);
   }
 }
 
@@ -88,7 +80,7 @@ const computerDesk = sprite(48, 44, (c) => {
   c.rect(21, 18, 6, 4, STEEL[1]).hline(18, 21, 12, STEEL[0]);
   c.round(10, 0, 28, 19, INK).rect(11, 1, 26, 17, STEEL[1]).hline(12, 1, 24, STEEL[2]);
   c.rect(13, 3, 22, 13, '#12233a');
-  const code: [number, number, number, Colour][] = [
+  const code: [number, number, number, Color][] = [
     [14, 4, 5, TEAL[4]],
     [16, 6, 9, GOLD[3]],
     [18, 8, 6, BLUE[4]],
@@ -97,7 +89,7 @@ const computerDesk = sprite(48, 44, (c) => {
     [16, 12, 4, GOLD[3]],
     [14, 14, 3, TEAL[4]],
   ];
-  for (const [x, y, w, colour] of code) c.hline(x, y, w, colour);
+  for (const [x, y, w, color] of code) c.hline(x, y, w, color);
   c.px(18, 14, CREAM[4]);
   // Second, upright screen with a little map on it.
   c.round(39, 5, 8, 15, INK).rect(40, 6, 6, 12, '#173b4a');
@@ -135,7 +127,7 @@ const bed = sprite(32, 56, (c) => {
   c.rect(4, 5, 24, 9, WOOD[1]);
   c.round(0, 13, 32, 43, INK).rect(1, 14, 30, 40, CREAM[3]);
   c.round(5, 15, 22, 11, CREAM[1]).round(5, 14, 22, 11, CREAM[4]).hline(9, 21, 14, CREAM[2]);
-  // Quilt of transit-map coloured squares.
+  // Quilt of transit-map colored squares.
   c.rect(1, 27, 30, 23, BLUE[2]);
   const patch = [TEAL, BLUE, GOLD, PLUM];
   for (let j = 0; j < 3; j++) {
@@ -156,7 +148,7 @@ const plant = (c: Canvas, x: number, y: number, size: number, seed: number) => {
     const reach = rand() * size * 0.62;
     const px = Math.round(x + Math.cos(angle) * reach);
     const py = Math.round(y + Math.sin(angle) * reach * 1.1);
-    const shade = GREEN[py < y - size / 4 ? 3 : py > y + size / 4 ? 1 : 2] as Colour;
+    const shade = GREEN[py < y - size / 4 ? 3 : py > y + size / 4 ? 1 : 2] as Color;
     c.ellipse(px - 2, py - 1, 5, 4, shade).px(px - 1, py - 1, GREEN[py < y ? 4 : 3]);
   }
 };
@@ -418,15 +410,15 @@ const trainTable = sprite(80, 56, (c) => {
     .ellipse(52, 14, 14, 10, BLUE[4])
     .dither(52, 18, 14, 5, BLUE[3]);
   // Track: sleepers first, then rails.
-  const oval = (inset: number, colour: Colour, dashed: boolean) => {
+  const oval = (inset: number, color: Color, dashed: boolean) => {
     const [x0, y0, x1, y1] = [5 + inset, 5 + inset, 74 - inset, 36 - inset];
     for (let x = x0 + 4; x <= x1 - 4; x++) {
       if (dashed && x % 3) continue;
-      c.px(x, y0, colour).px(x, y1, colour);
+      c.px(x, y0, color).px(x, y1, color);
     }
     for (let y = y0 + 4; y <= y1 - 4; y++) {
       if (dashed && y % 3) continue;
-      c.px(x0, y, colour).px(x1, y, colour);
+      c.px(x0, y, color).px(x1, y, color);
     }
     if (dashed) return;
     for (const [x, y, sx, sy] of [
@@ -435,7 +427,7 @@ const trainTable = sprite(80, 56, (c) => {
       [x0, y1, 1, -1],
       [x1, y1, -1, -1],
     ] as const) {
-      c.line(x, y + 3 * sy, x + 3 * sx, y, colour);
+      c.line(x, y + 3 * sy, x + 3 * sx, y, color);
     }
   };
   for (const inset of [0, 1, 2]) oval(inset, DARKWOOD[1], true);
@@ -531,7 +523,7 @@ const diplomas = sprite(14, 28, (c) => {
 const transitMap = sprite(92, 28, (c) => {
   c.round(0, 0, 92, 28, INK).rect(1, 1, 90, 26, STEEL[3]).rect(2, 2, 88, 24, '#fbf6e6');
   c.ellipse(38, 4, 18, 26, BLUE[4]).rect(2, 26, 88, 1, STEEL[3]).rect(1, 27, 90, 1, INK);
-  const lines: [Colour, [number, number][]][] = [
+  const lines: [Color, [number, number][]][] = [
     [
       RED[2],
       [
@@ -574,11 +566,11 @@ const transitMap = sprite(92, 28, (c) => {
       ],
     ],
   ];
-  for (const [colour, points] of lines) {
+  for (const [color, points] of lines) {
     for (let i = 1; i < points.length; i++) {
       const [ax, ay] = points[i - 1] as [number, number];
       const [bx, by] = points[i] as [number, number];
-      c.line(ax, ay, bx, by, colour).line(ax, ay + 1, bx, by + 1, colour);
+      c.line(ax, ay, bx, by, color).line(ax, ay + 1, bx, by + 1, color);
     }
   }
   for (const [x, y] of [
@@ -618,17 +610,17 @@ const doormat = sprite(30, 13, (c) => {
   c.round(0, 0, 30, 13, WOOD[0]).rect(1, 1, 28, 11, WOOD[2]).dither(2, 2, 26, 9, WOOD[3]);
 });
 
-const curtains = (sky: readonly Colour[], lit: boolean) =>
+const curtains = (sky: readonly Color[], lit: boolean) =>
   sprite(32, 28, (c) => {
     c.rect(4, 3, 24, 21, INK).rect(5, 4, 22, 19, CREAM[4]);
-    c.rect(7, 6, 18, 15, sky[1] as Colour).rect(7, 6, 18, 5, sky[0] as Colour);
-    c.dither(7, 11, 18, 2, sky[0] as Colour);
+    c.rect(7, 6, 18, 15, sky[1] as Color).rect(7, 6, 18, 5, sky[0] as Color);
+    c.dither(7, 11, 18, 2, sky[0] as Color);
     // Hills and a bridge tower on the horizon.
-    c.ellipse(7, 17, 11, 7, sky[2] as Colour)
-      .rect(19, 11, 2, 9, sky[3] as Colour)
-      .line(8, 18, 19, 11, sky[3] as Colour);
-    c.line(21, 11, 25, 15, sky[3] as Colour)
-      .hline(7, 18, 18, sky[3] as Colour)
+    c.ellipse(7, 17, 11, 7, sky[2] as Color)
+      .rect(19, 11, 2, 9, sky[3] as Color)
+      .line(8, 18, 19, 11, sky[3] as Color);
+    c.line(21, 11, 25, 15, sky[3] as Color)
+      .hline(7, 18, 18, sky[3] as Color)
       .rect(5, 21, 22, 2, CREAM[3]);
     if (lit) c.px(10, 8, '#ffffff').px(15, 7, '#ffffff').px(23, 8, GOLD[4]).px(12, 11, '#c8d4ff');
     c.vline(15, 6, 15, CREAM[4]).vline(16, 6, 15, CREAM[2]);

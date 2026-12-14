@@ -39,7 +39,7 @@ export const EXPERIENCE: readonly Role[] = [
     title: 'LLM Evaluator & Prompt Engineer',
     place: 'DataAnnotation',
     when: '2024 – now',
-    body: 'Judging model answers in programming, physics, maths and writing, and writing the awkward prompts that show where models break.',
+    body: 'Judging model answers in programming, physics, math and writing, and writing the awkward prompts that show where models break.',
   },
   {
     title: 'Graduate Teaching Assistant, Parallel Computing',
@@ -56,13 +56,13 @@ export const EXPERIENCE: readonly Role[] = [
     title: 'Software Engineer',
     place: 'EQ Tutors',
     when: '2023, 2024 – 2025',
-    body: 'Designed the data layer for a maths learning platform, and a web app that draws its expressions with Desmos.',
+    body: 'Designed the data layer for a math learning platform, and a web app that draws its expressions with Desmos.',
   },
   {
     title: 'Data Entry',
     place: 'Rasputin Music, Berkeley',
     when: '2023',
-    body: 'Catalogued the shelves of a very large record shop.',
+    body: 'Cataloged the shelves of a very large record shop.',
   },
   {
     title: 'Data Science Volunteer',

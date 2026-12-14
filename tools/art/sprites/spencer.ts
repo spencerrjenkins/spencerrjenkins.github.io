@@ -1,10 +1,10 @@
-import { Canvas, type Colour } from '../canvas.ts';
+import { Canvas, type Color } from '../canvas.ts';
 import { BLUE, INK, RED, TEAL } from '../palette.ts';
 import type { SpriteBook } from '../sheet.ts';
 
 /** The player character: 16 x 25 pixels, four directions, plus sitting and petting. */
 
-const KEY: Readonly<Record<string, Colour>> = {
+const KEY: Readonly<Record<string, Color>> = {
   o: INK,
   k: '#3a2226',
   h: '#5d3630',

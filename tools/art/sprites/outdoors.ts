@@ -1,4 +1,4 @@
-import { type Colour, random, sprite } from '../canvas.ts';
+import { type Color, random, sprite } from '../canvas.ts';
 import { BLUE, CREAM, GOLD, GREEN, INK, PINE, RED, STEEL, WOOD } from '../palette.ts';
 import { type SpriteBook, still } from '../sheet.ts';
 import { box } from './furniture.ts';
@@ -13,7 +13,7 @@ const mailbox = sprite(18, 28, (c) => {
   c.rect(9, 8, 6, 4, CREAM[4]).px(11, 9, STEEL[2]).px(12, 9, STEEL[2]);
 });
 
-const leafy = (w: number, h: number, seed: number, flowers?: readonly Colour[]) =>
+const leafy = (w: number, h: number, seed: number, flowers?: readonly Color[]) =>
   sprite(w, h, (c) => {
     const rand = random(seed);
     c.ellipse(1, 1, w - 2, h - 2, GREEN[1]);

@@ -1,14 +1,14 @@
-import { Canvas, type Colour } from '../canvas.ts';
+import { Canvas, type Color } from '../canvas.ts';
 import { INK } from '../palette.ts';
 import type { SpriteBook, SpriteSheet } from '../sheet.ts';
 
 /** Cats are 22 x 16, facing right, and share one set of drawings across coats. */
 
 interface Coat {
-  readonly fur: Colour;
-  readonly stripe: Colour;
-  readonly belly: Colour;
-  readonly eye: Colour;
+  readonly fur: Color;
+  readonly stripe: Color;
+  readonly belly: Color;
+  readonly eye: Color;
 }
 
 const WALK_TOP = [
@@ -73,7 +73,7 @@ const SLEEP = [
   '...oaabaabaabaoaaaao..',
   '...oabaabaabaaoabaaoo.',
   '...oaaaaaabaaooaaaaaao',
-  '...obaaaaaaaoaaeeaaeeo',
+  '...obaaaaaaaoaaooaaooo',
   '....obaabaaboaaawnnwo.',
   '.....ooooooooooooooo..',
 ];

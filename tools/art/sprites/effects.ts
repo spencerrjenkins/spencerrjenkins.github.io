@@ -24,7 +24,9 @@ const note = shape(
   { n: GOLD[3] },
 );
 
-const zed = shape(['ooooo', '.zzo.', '.zo..', 'ozzzo', 'ooooo'], { z: CREAM[4] });
+const zed = shape(['ooooooo', 'ozzzzzo', 'oooozzo', '.oozzo.', 'oozzooo', 'ozzzzzo', 'ooooooo'], {
+  z: CREAM[4],
+});
 
 /** Marks where a click landed. */
 const target = [0, 1].map((i) =>
@@ -46,9 +48,9 @@ const marker = shape(
   { y: GOLD[4], g: GOLD[3] },
 );
 
-const carriage = (colour: string, light: string) =>
+const carriage = (color: string, light: string) =>
   sprite(7, 5, (c) => {
-    c.round(0, 0, 7, 5, INK).rect(1, 1, 5, 2, colour).hline(1, 1, 5, light);
+    c.round(0, 0, 7, 5, INK).rect(1, 1, 5, 2, color).hline(1, 1, 5, light);
   });
 
 export const effects: SpriteBook = {

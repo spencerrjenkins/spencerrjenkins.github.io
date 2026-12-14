@@ -625,20 +625,20 @@
     "sliceX": 1,
     "sliceY": 1
   },
-  "toy-train": {
+  "zed": {
     "x": 288,
+    "y": 247,
+    "width": 7,
+    "height": 7,
+    "sliceX": 1,
+    "sliceY": 1
+  },
+  "toy-train": {
+    "x": 296,
     "y": 247,
     "width": 21,
     "height": 5,
     "sliceX": 3,
-    "sliceY": 1
-  },
-  "zed": {
-    "x": 310,
-    "y": 247,
-    "width": 5,
-    "height": 5,
-    "sliceX": 1,
     "sliceY": 1
   }
 }

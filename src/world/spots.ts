@@ -24,7 +24,7 @@ export const STATION_SPOTS: Readonly<Record<Exclude<StationId, 'cats'>, StationS
     stand: houseTile(4, 6),
     facing: 'up',
     pose: 'sit-up',
-    seat: [4.5, 5.9],
+    seat: [4.5, 5.5],
     marker: [4.5, 1.9],
   },
   music: {
@@ -91,7 +91,9 @@ export const CURIOS: Readonly<Record<string, Curio>> = {
   },
   globe: {
     label: 'Globe',
-    lines: ['Some passports open more of this than others. How much more depends on how you count.'],
+    lines: [
+      'Some passports open more of this than others. How much more depends on how you count.',
+    ],
     link: {
       label: 'Read the passport story',
       href: 'https://spencerrjenkins.github.io/adjusted-henley-index/',
@@ -130,7 +132,10 @@ export const CURIOS: Readonly<Record<string, Curio>> = {
     lines: ['A graph with three nodes. Underneath, in small letters: “but what if FOUR”.'],
   },
   fireplace: { label: 'Fireplace', lines: ['Warm. The cats have already called dibs.'] },
-  couch: { label: 'Couch', lines: ['Extremely comfortable. You could lose an afternoon in there.'] },
+  couch: {
+    label: 'Couch',
+    lines: ['Extremely comfortable. You could lose an afternoon in there.'],
+  },
   beanbag: { label: 'Beanbag', lines: ['Easy to get into. Hard to get out of.'] },
   'crate-stack': {
     label: 'Boxes',

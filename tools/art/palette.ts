@@ -1,4 +1,4 @@
-/** Shared colour ramps, darkest first. Every sprite draws from these. */
+/** Shared color ramps, darkest first. Every sprite draws from these. */
 
 export type Ramp = readonly [string, string, string, string, string];
 

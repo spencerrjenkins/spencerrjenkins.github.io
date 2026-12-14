@@ -8,7 +8,7 @@ import {
   tileAt,
   WORLD,
 } from '../../src/world/plan.ts';
-import { Canvas, type Colour, random } from './canvas.ts';
+import { Canvas, type Color, random } from './canvas.ts';
 import {
   BLUE,
   CREAM,
@@ -31,10 +31,10 @@ type Room = 's' | 'm' | 'k' | 'l' | 't';
 const ROOMS: ReadonlySet<TileKind> = new Set<TileKind>(['s', 'm', 'k', 'l', 't']);
 
 interface Wallpaper {
-  readonly base: Colour;
-  readonly stripe: Colour;
-  readonly panel: Colour;
-  readonly rail: Colour;
+  readonly base: Color;
+  readonly stripe: Color;
+  readonly panel: Color;
+  readonly rail: Color;
 }
 
 const WALLPAPER: Readonly<Record<Room, Wallpaper>> = {
@@ -51,10 +51,10 @@ function planks(
   y: number,
   col: number,
   row: number,
-  tones: readonly Colour[],
+  tones: readonly Color[],
 ) {
   const rand = random(col * 131 + row * 977);
-  const [dark, mid, light] = tones as [Colour, Colour, Colour];
+  const [dark, mid, light] = tones as [Color, Color, Color];
   for (let j = 0; j < 2; j++) {
     const top = y + j * 8;
     c.rect(x, top, TILE, 8, rand() > 0.6 ? light : mid).hline(x, top + 7, TILE, dark);
@@ -150,7 +150,7 @@ function grass(c: Canvas, col: number, row: number): void {
   }
   if (rand() > 0.9) {
     const [px, py] = [x + 4 + Math.floor(rand() * 8), y + 5 + Math.floor(rand() * 6)];
-    const petal = [RED[4], '#ffffff', '#f8cf60'][Math.floor(rand() * 3)] as Colour;
+    const petal = [RED[4], '#ffffff', '#f8cf60'][Math.floor(rand() * 3)] as Color;
     c.px(px, py - 1, petal)
       .px(px - 1, py, petal)
       .px(px + 1, py, petal)
