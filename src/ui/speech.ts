@@ -21,8 +21,22 @@ export class Speech {
     window.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && this.isOpen) this.hide();
       // Keyboard visitors can keep tapping the key they interacted with.
-      if (event.code === 'KeyE' && !event.repeat && this.isOpen) this.advance();
+      if (event.code === 'KeyE' && !event.repeat && this.isOpen) {
+        // The game listens for this key too, and would start the conversation again.
+        event.stopImmediatePropagation();
+        this.advance();
+      }
     });
+    // A click on the room moves the message along, before the game can act on it.
+    byId('game').addEventListener(
+      'click',
+      (event) => {
+        if (!this.isOpen) return;
+        event.stopPropagation();
+        this.advance();
+      },
+      { capture: true },
+    );
   }
 
   get isOpen(): boolean {

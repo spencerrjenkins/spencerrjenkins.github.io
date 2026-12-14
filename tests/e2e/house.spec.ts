@@ -73,6 +73,27 @@ test('can be played with the keyboard alone', async ({ page }) => {
   await expect(page.getByRole('dialog', { name: 'Cats' })).toBeVisible();
 });
 
+test('dismisses a message with the key or click that moves it along', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  await page.getByRole('button', { name: 'Come in' }).click();
+  const message = page.getByRole('status');
+  const dismissals = [
+    () => page.keyboard.press('e'),
+    () => page.locator('#game').click({ position: { x: 200, y: 60 } }),
+  ];
+  for (const dismiss of dismissals) {
+    await expect(page.locator('#label:not([hidden])')).toHaveText('Couch');
+    await page.keyboard.press('e');
+    await expect(message).toContainText('You could lose an afternoon in there.');
+    await expect(message.locator('.unread')).toHaveCount(0);
+    await dismiss();
+    await expect(message).toBeHidden();
+    await page.waitForTimeout(300);
+    await expect(message).toBeHidden();
+  }
+});
+
 test('plays the piano from the keyboard', async ({ page }) => {
   await page.goto('/#music');
   await ready(page);
